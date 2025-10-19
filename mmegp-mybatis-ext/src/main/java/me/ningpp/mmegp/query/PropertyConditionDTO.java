@@ -100,11 +100,11 @@ public class PropertyConditionDTO<T> {
     }
 
     public static <T> PropertyConditionDTO<T> isNull(Boolean tvalue) {
-        return new PropertyConditionDTO<T>().setNull(tvalue);
+        return new PropertyConditionDTO<T>().setIsNull(tvalue);
     }
 
     public static <T> PropertyConditionDTO<T> isNotNull(Boolean tvalue) {
-        return new PropertyConditionDTO<T>().setNotNull(tvalue);
+        return new PropertyConditionDTO<T>().setIsNotNull(tvalue);
     }
 
     public static <T> PropertyConditionDTO<String> like(String tvalue) {
@@ -186,20 +186,20 @@ public class PropertyConditionDTO<T> {
         return this;
     }
 
-    public Boolean getNull() {
+    public Boolean getIsNull() {
         return isNull;
     }
 
-    public PropertyConditionDTO<T> setNull(Boolean aNull) {
+    public PropertyConditionDTO<T> setIsNull(Boolean aNull) {
         isNull = aNull;
         return this;
     }
 
-    public Boolean getNotNull() {
+    public Boolean getIsNotNull() {
         return isNotNull;
     }
 
-    public PropertyConditionDTO<T> setNotNull(Boolean notNull) {
+    public PropertyConditionDTO<T> setIsNotNull(Boolean notNull) {
         isNotNull = notNull;
         return this;
     }

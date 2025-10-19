@@ -177,7 +177,7 @@ public interface EntityQueryDTO<T extends EntityQueryDTO<T>> {
             return;
         }
 
-        if (Boolean.TRUE.equals(condition.getNotNull())) {
+        if (Boolean.TRUE.equals(condition.getIsNotNull())) {
             queryDto.andIsNotNull(column);
         }
     }
@@ -188,7 +188,7 @@ public interface EntityQueryDTO<T extends EntityQueryDTO<T>> {
             return;
         }
 
-        if (Boolean.TRUE.equals(condition.getNull())) {
+        if (Boolean.TRUE.equals(condition.getIsNull())) {
             queryDto.andIsNull(column);
         }
     }
