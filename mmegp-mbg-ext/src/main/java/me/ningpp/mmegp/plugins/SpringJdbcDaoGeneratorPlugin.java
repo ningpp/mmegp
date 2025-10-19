@@ -218,9 +218,10 @@ public class SpringJdbcDaoGeneratorPlugin extends MmegpPluginAdapter {
     private void addExtends(TopLevelClass tlc, IntrospectedTable table) {
         tlc.addImportedType(getOnlyOnePkColumn(table).getFullyQualifiedJavaType());
         tlc.addImportedType(new FullyQualifiedJavaType(table.getMyBatisDynamicSqlSupportType()));
-        tlc.setSuperClass(String.format(Locale.ROOT, "MmegpSpringDao<%s, %s, %s.%s>",
+        tlc.setSuperClass(String.format(Locale.ROOT, "MmegpSpringDao<%s, %s, %s, %s.%s>",
                 new FullyQualifiedJavaType(table.getBaseRecordType()),
                 getOnlyOnePkColumn(table).getFullyQualifiedJavaType().getShortName(),
+                EntityQueryGeneratePlugin.getEntityQueryType(table, this.properties),
                 new FullyQualifiedJavaType(table.getMyBatisDynamicSqlSupportType()).getShortName(),
                 new FullyQualifiedJavaType(table.getMyBatisDynamicSQLTableObjectName()).getShortName()));
     }

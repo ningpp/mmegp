@@ -2,6 +2,7 @@ package me.ningpp.mmegp.dao;
 
 import me.ningpp.mmegp.dss.SysCompanySimpleDynamicSqlSupport;
 import me.ningpp.mmegp.entity.SysCompanySimple;
+import me.ningpp.mmegp.query.SysCompanySimpleQueryDTO;
 import me.ningpp.mmegp.rowmapper.SysCompanySimpleRowMapper;
 import me.ningpp.mmegp.springjdbc.MmegpSpringDao;
 import org.mybatis.dynamic.sql.BasicColumn;
@@ -22,7 +23,7 @@ import static me.ningpp.mmegp.dss.SysCompanySimpleDynamicSqlSupport.marketCap;
 import static me.ningpp.mmegp.dss.SysCompanySimpleDynamicSqlSupport.startDate;
 import static me.ningpp.mmegp.dss.SysCompanySimpleDynamicSqlSupport.unifiedCode;
 
-public class SysCompanySimpleDao extends MmegpSpringDao<SysCompanySimple, String, SysCompanySimpleDynamicSqlSupport.SysCompanySimple> {
+public class SysCompanySimpleDao extends MmegpSpringDao<SysCompanySimple, String, SysCompanySimpleQueryDTO, SysCompanySimpleDynamicSqlSupport.SysCompanySimple> {
     public SysCompanySimpleDao(NamedParameterJdbcTemplate jdbcTemplate) {
         super(jdbcTemplate);
     }

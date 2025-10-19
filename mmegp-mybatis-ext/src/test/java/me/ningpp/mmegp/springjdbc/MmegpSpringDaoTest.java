@@ -5,7 +5,6 @@ import me.ningpp.mmegp.dao.SysAutoUserDao;
 import me.ningpp.mmegp.dao.SysCompanySimpleDao;
 import me.ningpp.mmegp.entity.SysAutoUser;
 import me.ningpp.mmegp.entity.SysCompanySimple;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.query.SysAutoUserQueryDTO;
 import me.ningpp.mmegp.query.SysCompanySimpleQueryDTO;
 import org.junit.jupiter.api.RepeatedTest;
@@ -117,7 +116,7 @@ class MmegpSpringDaoTest extends TestApplicationStarter {
         assertEquals(user1.getFirstName(), afterUpdated.getFirstName());
         assertEquals(updated.getLastName(), afterUpdated.getLastName());
 
-        EntityQueryDTO query = new SysAutoUserQueryDTO().id(equalTo(user1.getId()))
+        SysAutoUserQueryDTO query = new SysAutoUserQueryDTO().id(equalTo(user1.getId()))
                 .firstName(equalTo(uuid()))
                 .lastName(equalTo(uuid()));
         assertEquals(0, dao.updateByQuery(updated, query));

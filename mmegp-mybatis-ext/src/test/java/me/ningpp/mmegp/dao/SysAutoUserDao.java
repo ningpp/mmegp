@@ -1,6 +1,7 @@
 package me.ningpp.mmegp.dao;
 
 import me.ningpp.mmegp.entity.SysAutoUser;
+import me.ningpp.mmegp.query.SysAutoUserQueryDTO;
 import me.ningpp.mmegp.rowmapper.SysAutoUserRowMapper;
 import me.ningpp.mmegp.dss.SysAutoUserDynamicSqlSupport;
 import me.ningpp.mmegp.springjdbc.MmegpSpringDao;
@@ -21,7 +22,7 @@ import static me.ningpp.mmegp.dss.SysAutoUserDynamicSqlSupport.deleted;
 import static me.ningpp.mmegp.dss.SysAutoUserDynamicSqlSupport.firstName;
 import static me.ningpp.mmegp.dss.SysAutoUserDynamicSqlSupport.lastName;
 
-public class SysAutoUserDao extends MmegpSpringDao<SysAutoUser, Integer, SysAutoUserDynamicSqlSupport.SysAutoUser> {
+public class SysAutoUserDao extends MmegpSpringDao<SysAutoUser, Integer, SysAutoUserQueryDTO, SysAutoUserDynamicSqlSupport.SysAutoUser> {
     public SysAutoUserDao(NamedParameterJdbcTemplate jdbcTemplate) {
         super(jdbcTemplate);
     }
