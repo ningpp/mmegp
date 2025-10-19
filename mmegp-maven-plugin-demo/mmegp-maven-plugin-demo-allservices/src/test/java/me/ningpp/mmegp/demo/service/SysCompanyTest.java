@@ -21,13 +21,8 @@ import me.ningpp.mmegp.demo.mapper.SysCompanyDynamicSqlSupport;
 import me.ningpp.mmegp.demo.mapper.SysCompanyMapper;
 import me.ningpp.mmegp.demo.mapper.SysCompanyMapperExt;
 import me.ningpp.mmegp.demo.query.SysCompanyQueryDTO;
-import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaDTO;
-import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaNodeDTO;
-import me.ningpp.mmegp.mybatis.dsql.BooleanOperator;
 import me.ningpp.mmegp.mybatis.dsql.pagination.LimitOffset;
 import me.ningpp.mmegp.mybatis.dsql.pagination.Page;
-import me.ningpp.mmegp.query.CountDTO;
-import me.ningpp.mmegp.query.SumDTO;
 import org.junit.jupiter.api.Test;
 import org.mybatis.dynamic.sql.SqlBuilder;
 import org.mybatis.dynamic.sql.exception.InvalidSqlException;
@@ -35,23 +30,18 @@ import org.mybatis.dynamic.sql.select.SelectDSL;
 import org.mybatis.dynamic.sql.select.SelectModel;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import static me.ningpp.mmegp.demo.mapper.SysCompanyDynamicSqlSupport.id;
 import static me.ningpp.mmegp.demo.mapper.SysCompanyDynamicSqlSupport.sysCompany;
 import static me.ningpp.mmegp.query.PropertyConditionDTO.equalTo;
 import static me.ningpp.mmegp.query.PropertyConditionDTO.greaterEqual;
-import static me.ningpp.mmegp.query.PropertyConditionDTO.in;
 import static me.ningpp.mmegp.query.PropertyConditionDTO.like;
 import static me.ningpp.mmegp.query.PropertyConditionDTO.notEqualTo;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -83,45 +73,6 @@ class SysCompanyTest extends DemoApplicationStarterHsqldb {
     }
 
     @Test
-    void countSumGroupByTest() {
-        LocalDate today = LocalDate.now();
-        List<String> ids = new ArrayList<>();
-        for (int i = 0; i < 4; i++) {
-            SysCompany company = new SysCompany(
-                    uuid(),
-                    "有限责任公司",
-                    i == 3 ? today.minusDays(1) : today,
-                    i == 3 ? null : BigDecimal.valueOf(i),
-                    uuid()
-            );
-            sysCompanyMapper.insert(company);
-            ids.add(company.id());
-        }
-
-        List<CountDTO<String>> cnts = sysCompanyMapperExt.countGroupById(new EntityCriteriaDTO());
-        assertEquals(4, cnts.size());
-        assertEquals(1, cnts.stream().map(CountDTO::getCount).distinct().count());
-        assertArrayEquals(ids.stream().sorted().toArray(),
-                cnts.stream().map(CountDTO::getValue).sorted().toArray());
-
-        List<CountDTO<LocalDate>> dates = sysCompanyMapperExt.countGroupByStartDate(new EntityCriteriaDTO());
-        assertEquals(2, dates.size());
-        assertEquals(1, dates.stream().filter(s -> today.equals(s.getValue())).count());
-        assertEquals(1, dates.stream().filter(s -> !today.equals(s.getValue())).count());
-        assertEquals(3, dates.stream().filter(s -> today.equals(s.getValue())).findFirst().get().getCount());
-        assertEquals(1, dates.stream().filter(s -> today.minusDays(1).equals(s.getValue())).findFirst().get().getCount());
-
-        List<SumDTO<LocalDate>> sums = sysCompanyMapperExt.sumMarketCapGroupByStartDate(new EntityCriteriaDTO());
-        assertEquals(2, sums.size());
-        assertEquals(1, sums.stream().filter(s -> today.equals(s.getValue())).count());
-        assertEquals(1, sums.stream().filter(s -> !today.equals(s.getValue())).count());
-        assertNull(sums.stream().filter(s -> today.minusDays(1).equals(s.getValue())).findFirst().get().getSum());
-        assertEquals(new BigDecimal("3"), sums.stream().filter(s -> today.equals(s.getValue())).findFirst().get().getSum().setScale(0, RoundingMode.HALF_UP));
-
-        sysCompanyMapper.deleteByQuery(new SysCompanyQueryDTO().id(in(ids)));
-    }
-
-    @Test
     void companyTest() {
         SysCompany company = new SysCompany(
                 uuid(),
@@ -144,48 +95,6 @@ class SysCompanyTest extends DemoApplicationStarterHsqldb {
                 SqlBuilder.sortColumn("id").descending()).get(0));
 
         assertEquals(1, sysCompanyMapper.deleteByQuery(queryDto));
-    }
-
-    @Test
-    void companyCriteriaTest() {
-        SysCompany company = new SysCompany(
-                uuid(),
-                "有限责任公司",
-                LocalDate.now(),
-                null,
-                uuid()
-        );
-        sysCompanyMapper.insert(company);
-
-        EntityCriteriaNodeDTO first = EntityCriteriaNodeDTO.of(
-                new SysCompanyQueryDTO().id(equalTo(UUID.randomUUID().toString()))
-        );
-        EntityCriteriaNodeDTO second = EntityCriteriaNodeDTO.of(
-                new SysCompanyQueryDTO().id(equalTo(company.id()))
-        );
-        EntityCriteriaDTO criteria = new EntityCriteriaDTO(List.of(first, second), BooleanOperator.OR);
-
-        List<SysCompany> companies = sysCompanyMapper.selectByCriteria(criteria,
-                LimitOffset.of(11L, 0L), renderer, SqlBuilder.sortColumn("id").descending());
-        assertEquals(1, companies.size());
-        assertEquals(company, companies.get(0));
-
-        assertEquals(1, sysCompanyMapper.countByCriteria(criteria));
-        assertEquals(1, sysCompanyMapper.countDistinctByCriteria(id, criteria));
-
-        Page<SysCompany> companyPage = sysCompanyMapper.selectPageByCriteria(criteria,
-                LimitOffset.of(1L, 0L), renderer,
-                SqlBuilder.sortColumn("start_date").descending(),
-                SqlBuilder.sortColumn("id").descending());
-        assertEquals(1, companyPage.getTotalCount());
-        assertEquals(1, companyPage.getItems().size());
-        assertEquals(company, companyPage.getItems().get(0));
-
-        assertEquals(1, sysCompanyMapper.deleteByCriteria(criteria));
-
-        companies = sysCompanyMapper.selectByCriteria(criteria, LimitOffset.of(11L, 0L), renderer,
-                SqlBuilder.sortColumn("id").descending());
-        assertEquals(0, companies.size());
     }
 
     @Test
