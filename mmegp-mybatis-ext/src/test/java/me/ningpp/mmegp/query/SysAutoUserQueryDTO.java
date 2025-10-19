@@ -1,8 +1,8 @@
 package me.ningpp.mmegp.query;
 
 import me.ningpp.mmegp.dss.SysAutoUserDynamicSqlSupport;
+import me.ningpp.mmegp.mybatis.dsql.AbstractEntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.DynamicSqlUtil;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.QueryDTO;
 import org.mybatis.dynamic.sql.BasicColumn;
 import org.mybatis.dynamic.sql.CriteriaGroup;
@@ -14,7 +14,7 @@ import org.mybatis.dynamic.sql.select.SelectModel;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SysAutoUserQueryConditionDTO implements EntityQueryDTO {
+public class SysAutoUserQueryDTO extends AbstractEntityQueryDTO<SysAutoUserQueryDTO> {
     private PropertyConditionDTO<Integer> id;
 
     private PropertyConditionDTO<String> firstName;
@@ -23,8 +23,20 @@ public class SysAutoUserQueryConditionDTO implements EntityQueryDTO {
 
     private PropertyConditionDTO<Byte> deleted;
 
-    public static SysAutoUserQueryConditionDTO null2Empty(SysAutoUserQueryConditionDTO dto) {
-        return dto == null ? new SysAutoUserQueryConditionDTO() : dto;
+    private List<SysAutoUserQueryDTO> children;
+
+    @Override
+    public List<SysAutoUserQueryDTO> getChildren() {
+        return children;
+    }
+
+    @Override
+    public void setChildren(List<SysAutoUserQueryDTO> children) {
+        this.children = children;
+    }
+
+    public static SysAutoUserQueryDTO null2Empty(SysAutoUserQueryDTO dto) {
+        return dto == null ? new SysAutoUserQueryDTO() : dto;
     }
 
     @Override
@@ -52,30 +64,22 @@ public class SysAutoUserQueryConditionDTO implements EntityQueryDTO {
         return conditions(QueryDTO.of(SysAutoUserDynamicSqlSupport.sysAutoUser)).toDeleteModel();
     }
 
-    private QueryDTO<SysAutoUserDynamicSqlSupport.SysAutoUser> conditions(QueryDTO<SysAutoUserDynamicSqlSupport.SysAutoUser> dto) {
-        commonCondition(dto, SysAutoUserDynamicSqlSupport.id, id);
-        stringCondition(dto, SysAutoUserDynamicSqlSupport.firstName, firstName);
-        stringCondition(dto, SysAutoUserDynamicSqlSupport.lastName, lastName);
-        commonCondition(dto, SysAutoUserDynamicSqlSupport.deleted, deleted);
-        return dto;
-    }
-
-    public SysAutoUserQueryConditionDTO id(PropertyConditionDTO<Integer> id) {
+    public SysAutoUserQueryDTO id(PropertyConditionDTO<Integer> id) {
         this.id = id;
         return this;
     }
 
-    public SysAutoUserQueryConditionDTO firstName(PropertyConditionDTO<String> firstName) {
+    public SysAutoUserQueryDTO firstName(PropertyConditionDTO<String> firstName) {
         this.firstName = firstName;
         return this;
     }
 
-    public SysAutoUserQueryConditionDTO lastName(PropertyConditionDTO<String> lastName) {
+    public SysAutoUserQueryDTO lastName(PropertyConditionDTO<String> lastName) {
         this.lastName = lastName;
         return this;
     }
 
-    public SysAutoUserQueryConditionDTO deleted(PropertyConditionDTO<Byte> deleted) {
+    public SysAutoUserQueryDTO deleted(PropertyConditionDTO<Byte> deleted) {
         this.deleted = deleted;
         return this;
     }

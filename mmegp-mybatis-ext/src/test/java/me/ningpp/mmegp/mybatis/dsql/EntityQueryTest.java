@@ -2,7 +2,7 @@ package me.ningpp.mmegp.mybatis.dsql;
 
 import me.ningpp.mmegp.query.PropertyConditionDTO;
 import me.ningpp.mmegp.query.RangeDTO;
-import me.ningpp.mmegp.query.SysCompanySimpleQueryConditionDTO;
+import me.ningpp.mmegp.query.SysCompanySimpleQueryDTO;
 import org.junit.jupiter.api.Test;
 import org.mybatis.dynamic.sql.BasicColumn;
 import org.mybatis.dynamic.sql.SqlBuilder;
@@ -20,19 +20,19 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void buildCriteriaGroupTest() {
-        assertNull(new SysCompanySimpleQueryConditionDTO().buildCriteriaGroup());
+        assertNull(new SysCompanySimpleQueryDTO().buildCriteriaGroup());
     }
 
     @Test
     void toSelectCountTest() {
-        var ssp = toSSP(new SysCompanySimpleQueryConditionDTO().toSelectCount());
+        var ssp = toSSP(new SysCompanySimpleQueryDTO().toSelectCount());
         assertEquals("select count(*) from sys_company", ssp.getSelectStatement());
         assertTrue(ssp.getParameters().isEmpty());
     }
 
     @Test
     void toSelectCountDistinctTest() {
-        var ssp = toSSP(new SysCompanySimpleQueryConditionDTO().toSelectCountDistinct(id));
+        var ssp = toSSP(new SysCompanySimpleQueryDTO().toSelectCountDistinct(id));
         assertEquals("select count(distinct id) from sys_company", ssp.getSelectStatement());
         assertTrue(ssp.getParameters().isEmpty());
     }
@@ -40,7 +40,7 @@ class EntityQueryTest extends BaseEntityTest {
     @Test
     void toSelectTest() {
         var ssp = toSSP(
-            new SysCompanySimpleQueryConditionDTO().toSelect(
+            new SysCompanySimpleQueryDTO().toSelect(
                 new BasicColumn[] {id, name},
                 SqlBuilder.sortColumn(name.name()), SqlBuilder.sortColumn(id.name()).descending()
             )
@@ -49,7 +49,7 @@ class EntityQueryTest extends BaseEntityTest {
         assertTrue(ssp.getParameters().isEmpty());
 
         ssp = toSSP(
-                new SysCompanySimpleQueryConditionDTO().toSelect(
+                new SysCompanySimpleQueryDTO().toSelect(
                         new BasicColumn[] {id, name},
                         SqlBuilder.sortColumn(name.name())
                 )
@@ -60,14 +60,14 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void toDeleteTest() {
-        var dsp = toDSP(new SysCompanySimpleQueryConditionDTO().toDelete());
+        var dsp = toDSP(new SysCompanySimpleQueryDTO().toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertTrue(dsp.getParameters().isEmpty());
     }
 
     @Test
     void conditionEqualTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(equalTo("a"));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id = :p1", dsp.getDeleteStatement());
@@ -77,7 +77,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionNotEqualTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notEqualTo("a"));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id <> :p1", dsp.getDeleteStatement());
@@ -87,7 +87,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionInTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(in(List.of("a", "1")));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id in (:p1,:p2)", dsp.getDeleteStatement());
@@ -95,13 +95,13 @@ class EntityQueryTest extends BaseEntityTest {
         assertEquals("a", dsp.getParameters().get("p1"));
         assertEquals("1", dsp.getParameters().get("p2"));
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(in(null));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(in(List.of()));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
@@ -110,7 +110,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionNotInTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notIn(List.of("a", "1")));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id not in (:p1,:p2)", dsp.getDeleteStatement());
@@ -118,13 +118,13 @@ class EntityQueryTest extends BaseEntityTest {
         assertEquals("a", dsp.getParameters().get("p1"));
         assertEquals("1", dsp.getParameters().get("p2"));
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notIn(null));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notIn(List.of()));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
@@ -133,7 +133,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionBetweenAndTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(betweenAnd(new RangeDTO<>("A", "Z")));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id between :p1 and :p2", dsp.getDeleteStatement());
@@ -141,19 +141,19 @@ class EntityQueryTest extends BaseEntityTest {
         assertEquals("A", dsp.getParameters().get("p1"));
         assertEquals("Z", dsp.getParameters().get("p2"));
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(betweenAnd(null));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(betweenAnd(new RangeDTO<>(null, null)));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(betweenAnd(new RangeDTO<>("A", null)));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
@@ -162,7 +162,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionNotBetweenAndTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notBetweenAnd(new RangeDTO<>("a", "f")));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id not between :p1 and :p2", dsp.getDeleteStatement());
@@ -170,19 +170,19 @@ class EntityQueryTest extends BaseEntityTest {
         assertEquals("a", dsp.getParameters().get("p1"));
         assertEquals("f", dsp.getParameters().get("p2"));
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notBetweenAnd(null));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notBetweenAnd(new RangeDTO<>(null, null)));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notBetweenAnd(new RangeDTO<>("a", null)));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
@@ -191,7 +191,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionLikeTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(like("%mmegp%"));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id like :p1", dsp.getDeleteStatement());
@@ -201,7 +201,7 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionNotLikeTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.id(notLike("%mmegp%"));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where id not like :p1", dsp.getDeleteStatement());
@@ -211,13 +211,13 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionIsNullTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(isNull(Boolean.TRUE));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where start_date is null", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(isNull(Boolean.FALSE));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());
@@ -227,7 +227,7 @@ class EntityQueryTest extends BaseEntityTest {
     @Test
     void conditionLessTest() {
         LocalDate today = LocalDate.now();
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(less(today));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where start_date < :p1", dsp.getDeleteStatement());
@@ -238,7 +238,7 @@ class EntityQueryTest extends BaseEntityTest {
     @Test
     void conditionLessEqualTest() {
         LocalDate today = LocalDate.now();
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(lessEqual(today));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where start_date <= :p1", dsp.getDeleteStatement());
@@ -249,7 +249,7 @@ class EntityQueryTest extends BaseEntityTest {
     @Test
     void conditionNullTest() {
         QueryDTO<SysCompanySimple> queryDto = new QueryDTO<>(sysCompanySimple);
-        var scqcDto = new SysCompanySimpleQueryConditionDTO();
+        var scqcDto = new SysCompanySimpleQueryDTO();
         PropertyConditionDTO<String> condition = null;
         scqcDto.conditionEqual(queryDto, id, condition);
         scqcDto.conditionNotEqual(queryDto, id, condition);
@@ -279,7 +279,7 @@ class EntityQueryTest extends BaseEntityTest {
     @Test
     void conditionGreaterTest() {
         LocalDate today = LocalDate.now();
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(greater(today));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where start_date > :p1", dsp.getDeleteStatement());
@@ -290,7 +290,7 @@ class EntityQueryTest extends BaseEntityTest {
     @Test
     void conditionGreaterEqualTest() {
         LocalDate today = LocalDate.now();
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(greaterEqual(today));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where start_date >= :p1", dsp.getDeleteStatement());
@@ -300,13 +300,13 @@ class EntityQueryTest extends BaseEntityTest {
 
     @Test
     void conditionIsNotNullTest() {
-        var queryDto = new SysCompanySimpleQueryConditionDTO();
+        var queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(isNotNull(Boolean.TRUE));
         var dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company where start_date is not null", dsp.getDeleteStatement());
         assertEquals(0, dsp.getParameters().size());
 
-        queryDto = new SysCompanySimpleQueryConditionDTO();
+        queryDto = new SysCompanySimpleQueryDTO();
         queryDto.startDate(isNotNull(Boolean.FALSE));
         dsp = toDSP(queryDto.toDelete());
         assertEquals("delete from sys_company", dsp.getDeleteStatement());

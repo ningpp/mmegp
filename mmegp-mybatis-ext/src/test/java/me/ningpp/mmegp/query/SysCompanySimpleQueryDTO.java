@@ -1,8 +1,8 @@
 package me.ningpp.mmegp.query;
 
 import me.ningpp.mmegp.dss.SysCompanySimpleDynamicSqlSupport;
+import me.ningpp.mmegp.mybatis.dsql.AbstractEntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.DynamicSqlUtil;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.QueryDTO;
 import org.mybatis.dynamic.sql.BasicColumn;
 import org.mybatis.dynamic.sql.CriteriaGroup;
@@ -16,7 +16,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SysCompanySimpleQueryConditionDTO implements EntityQueryDTO {
+public class SysCompanySimpleQueryDTO extends AbstractEntityQueryDTO<SysCompanySimpleQueryDTO> {
     private PropertyConditionDTO<String> id;
 
     private PropertyConditionDTO<String> name;
@@ -27,8 +27,20 @@ public class SysCompanySimpleQueryConditionDTO implements EntityQueryDTO {
 
     private PropertyConditionDTO<String> unifiedCode;
 
-    public static SysCompanySimpleQueryConditionDTO null2Empty(SysCompanySimpleQueryConditionDTO dto) {
-        return dto == null ? new SysCompanySimpleQueryConditionDTO() : dto;
+    private List<SysCompanySimpleQueryDTO> children;
+
+    @Override
+    public List<SysCompanySimpleQueryDTO> getChildren() {
+        return children;
+    }
+
+    @Override
+    public void setChildren(List<SysCompanySimpleQueryDTO> children) {
+        this.children = children;
+    }
+
+    public static SysCompanySimpleQueryDTO null2Empty(SysCompanySimpleQueryDTO dto) {
+        return dto == null ? new SysCompanySimpleQueryDTO() : dto;
     }
 
     @Override
@@ -57,36 +69,27 @@ public class SysCompanySimpleQueryConditionDTO implements EntityQueryDTO {
         return conditions(QueryDTO.of(SysCompanySimpleDynamicSqlSupport.sysCompanySimple)).toDeleteModel();
     }
 
-    private QueryDTO<SysCompanySimpleDynamicSqlSupport.SysCompanySimple> conditions(QueryDTO<SysCompanySimpleDynamicSqlSupport.SysCompanySimple> dto) {
-        stringCondition(dto, SysCompanySimpleDynamicSqlSupport.id, id);
-        stringCondition(dto, SysCompanySimpleDynamicSqlSupport.name, name);
-        commonCondition(dto, SysCompanySimpleDynamicSqlSupport.startDate, startDate);
-        commonCondition(dto, SysCompanySimpleDynamicSqlSupport.marketCap, marketCap);
-        stringCondition(dto, SysCompanySimpleDynamicSqlSupport.unifiedCode, unifiedCode);
-        return dto;
-    }
-
-    public SysCompanySimpleQueryConditionDTO id(PropertyConditionDTO<String> id) {
+    public SysCompanySimpleQueryDTO id(PropertyConditionDTO<String> id) {
         this.id = id;
         return this;
     }
 
-    public SysCompanySimpleQueryConditionDTO name(PropertyConditionDTO<String> name) {
+    public SysCompanySimpleQueryDTO name(PropertyConditionDTO<String> name) {
         this.name = name;
         return this;
     }
 
-    public SysCompanySimpleQueryConditionDTO startDate(PropertyConditionDTO<LocalDate> startDate) {
+    public SysCompanySimpleQueryDTO startDate(PropertyConditionDTO<LocalDate> startDate) {
         this.startDate = startDate;
         return this;
     }
 
-    public SysCompanySimpleQueryConditionDTO marketCap(PropertyConditionDTO<BigDecimal> marketCap) {
+    public SysCompanySimpleQueryDTO marketCap(PropertyConditionDTO<BigDecimal> marketCap) {
         this.marketCap = marketCap;
         return this;
     }
 
-    public SysCompanySimpleQueryConditionDTO unifiedCode(PropertyConditionDTO<String> unifiedCode) {
+    public SysCompanySimpleQueryDTO unifiedCode(PropertyConditionDTO<String> unifiedCode) {
         this.unifiedCode = unifiedCode;
         return this;
     }

@@ -16,7 +16,7 @@
 package me.ningpp.mmegp.demo.mapper;
 
 import me.ningpp.mmegp.demo.entity3.SysCompany;
-import me.ningpp.mmegp.demo.query.SysCompanyQueryConditionDTO;
+import me.ningpp.mmegp.demo.query.SysCompanyQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaDTO;
 import me.ningpp.mmegp.query.CountDTO;
 import me.ningpp.mmegp.query.SumDTO;
@@ -39,14 +39,14 @@ public interface SysCompanyMapperExt extends SysCompanyMapper {
         if (ids == null || ids.isEmpty()) {
             return List.of();
         }
-        return selectByQuery(new SysCompanyQueryConditionDTO().id(in(ids)), null, null, sortSpecs);
+        return selectByQuery(new SysCompanyQueryDTO().id(in(ids)), null, null, sortSpecs);
     }
 
     default int handwritingDeleteByIds(Collection<String> ids) {
         if (ids == null || ids.isEmpty()) {
             return 0;
         }
-        return deleteByQuery(new SysCompanyQueryConditionDTO().id(in(ids)));
+        return deleteByQuery(new SysCompanyQueryDTO().id(in(ids)));
     }
 
     default List<CountDTO<LocalDate>> countGroupByStartDate(EntityCriteriaDTO criteria) {

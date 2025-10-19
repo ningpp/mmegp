@@ -15,8 +15,9 @@
  */
 package me.ningpp.mmegp.plugins;
 
+import me.ningpp.mmegp.mybatis.dsql.AbstractEntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.DynamicSqlUtil;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
+import me.ningpp.mmegp.util.GenerateUtil;
 import me.ningpp.mmegp.util.StringUtil;
 import org.mybatis.dynamic.sql.CriteriaGroup;
 import org.mybatis.dynamic.sql.SqlCriterion;
@@ -35,7 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
-import java.util.stream.Collectors;
 
 public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
 
@@ -44,26 +44,27 @@ public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
         return List.of(generateEntityQuery(introspectedTable));
     }
 
-    private static final FullyQualifiedJavaType EQCDTO_FQJT = new FullyQualifiedJavaType(EntityQueryDTO.class.getName());
+    private static final FullyQualifiedJavaType ABS_EQDTO_FQJT = new FullyQualifiedJavaType(AbstractEntityQueryDTO.class.getName());
 
-    public static FullyQualifiedJavaType getEntityQueryConditionType(IntrospectedTable introspectedTable,
-            Properties properties) {
+    public static FullyQualifiedJavaType getEntityQueryType(IntrospectedTable introspectedTable,
+                                                            Properties properties) {
         String domainPackage = new FullyQualifiedJavaType(introspectedTable.getBaseRecordType()).getPackageName();
         String defaultPackage = domainPackage.lastIndexOf(".") == -1
                 ? "query" : domainPackage.substring(0, domainPackage.lastIndexOf(".")) + ".query";
         return new FullyQualifiedJavaType(String.format(Locale.ROOT, "%s.%s%s",
                 properties.getProperty("package", defaultPackage),
                 introspectedTable.getFullyQualifiedTable().getDomainObjectName(),
-                properties.getProperty("queryNameSuffix", "QueryConditionDTO")));
+                properties.getProperty("queryNameSuffix", "QueryDTO")));
     }
 
     private TopLevelClass generateEntityQuery(IntrospectedTable introspectedTable) {
         TopLevelClass tlc = new TopLevelClass(
-                getEntityQueryConditionType(introspectedTable, this.properties)
+                getEntityQueryType(introspectedTable, this.properties)
         );
         tlc.setVisibility(JavaVisibility.PUBLIC);
-        tlc.addImportedType(EQCDTO_FQJT);
-        tlc.addSuperInterface(EQCDTO_FQJT);
+        tlc.addImportedType(ABS_EQDTO_FQJT);
+        tlc.setSuperClass(String.format(Locale.ROOT, "%s<%s>",
+                ABS_EQDTO_FQJT.getShortName(), tlc.getType().getShortName()));
         tlc.addImportedType("me.ningpp.mmegp.mybatis.dsql.QueryDTO");
         tlc.addImportedType("me.ningpp.mmegp.query.PropertyConditionDTO");
         tlc.addImportedType("org.mybatis.dynamic.sql.BasicColumn");
@@ -77,6 +78,8 @@ public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
 
         List<Field> fields = createFields(tlc, introspectedTable);
 
+        addChildren(tlc, introspectedTable);
+
         createBuildCriteriaGroup(tlc, introspectedTable, fields);
 
         createToSelectMethod(tlc, introspectedTable);
@@ -85,13 +88,21 @@ public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
 
         createToDeleteMethod(tlc, introspectedTable);
 
-        createConditionsMethod(introspectedTable, tlc, fields);
-
         createBuilderStyleSetterMethonds(tlc, fields);
 
         createGetterMethonds(tlc, fields);
 
         return tlc;
+    }
+
+    private void addChildren(TopLevelClass tlc, IntrospectedTable table) {
+        Field field = new Field("children", new FullyQualifiedJavaType(
+                String.format(Locale.ROOT, "List<%s>",
+                    getEntityQueryType(table, this.properties).getShortName())));
+        tlc.addField(field);
+
+        tlc.addMethod(GenerateUtil.getGetterMethod(field, true));
+        tlc.addMethod(GenerateUtil.getSetterMethod(field, true));
     }
 
     private void createBuildCriteriaGroup(TopLevelClass tlc, IntrospectedTable introspectedTable, List<Field> fields) {
@@ -157,30 +168,6 @@ public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
 
     private FullyQualifiedJavaType getDynamicSqlSupportType(IntrospectedTable introspectedTable) {
         return new FullyQualifiedJavaType(introspectedTable.getMyBatisDynamicSqlSupportType());
-    }
-
-    private void createConditionsMethod(IntrospectedTable introspectedTable, TopLevelClass tlc, List<Field> fields) {
-        String entityName = introspectedTable.getFullyQualifiedTable().getDomainObjectName();
-        String dssShortName = getDynamicSqlSupportType(introspectedTable).getShortName();
-        FullyQualifiedJavaType type = new FullyQualifiedJavaType(
-                String.format(Locale.ROOT, "QueryDTO<%s.%s>",
-                        dssShortName, entityName));
-        Method method = new Method("conditions");
-        method.setVisibility(JavaVisibility.PRIVATE);
-        method.setReturnType(type);
-        method.addParameter(new Parameter(type, "dto"));
-        var columns = introspectedTable.getAllColumns().stream()
-                .collect(Collectors.toMap(IntrospectedColumn::getJavaProperty, v->v, (v1,v2)->v2));
-        for (Field field : fields) {
-            boolean isStringField = String.class.getSimpleName()
-                    .equals(columns.get(field.getName()).getFullyQualifiedJavaType().getShortName());
-            String callMethodName = isStringField ? "stringCondition" : "commonCondition";
-            method.addBodyLine(String.format(Locale.ROOT,
-                    "%s(dto, %s.%s, %s);",
-                    callMethodName, dssShortName, field.getName(), field.getName()));
-        }
-        method.addBodyLine("return dto;");
-        tlc.addMethod(method);
     }
 
     private void createNull2EmptyMethod(TopLevelClass tlc) {

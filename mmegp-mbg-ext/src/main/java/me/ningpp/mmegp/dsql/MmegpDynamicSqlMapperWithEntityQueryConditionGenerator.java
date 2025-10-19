@@ -36,7 +36,7 @@ import java.util.Locale;
 import java.util.Properties;
 
 import static me.ningpp.mmegp.MyBatisGeneratorUtil.getOnlyOnePkColumn;
-import static me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin.getEntityQueryConditionType;
+import static me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin.getEntityQueryType;
 
 public class MmegpDynamicSqlMapperWithEntityQueryConditionGenerator
     extends MmegpDynamicSqlMapperGenerator {
@@ -52,7 +52,7 @@ public class MmegpDynamicSqlMapperWithEntityQueryConditionGenerator
         interfaze.addSuperInterface(new FullyQualifiedJavaType((CommonDeleteMapper.class.getName())));
         interfaze.addImportedType(new FullyQualifiedJavaType(BasicColumn.class.getName()));
 
-        var eqcType = getEntityQueryConditionType(introspectedTable, this.properties);
+        var eqcType = getEntityQueryType(introspectedTable, this.properties);
         interfaze.addImportedType(eqcType);
         interfaze.addImportedType(new FullyQualifiedJavaType(RenderingStrategies.class.getName()));
         interfaze.addImportedType(new FullyQualifiedJavaType(SortSpecification.class.getName()));
@@ -91,7 +91,7 @@ public class MmegpDynamicSqlMapperWithEntityQueryConditionGenerator
         method.addBodyLine("}");
         method.addBodyLine(String.format(Locale.ROOT,
                 "return selectByQuery(new %s().%s(in(%s)), null, null, sortSpecs);",
-                getEntityQueryConditionType(introspectedTable, properties).getShortName(),
+                getEntityQueryType(introspectedTable, properties).getShortName(),
                 getOnlyOnePkColumn(introspectedTable).getJavaProperty(),
                 createOnlyOnePkCollectionParameter(introspectedTable).getName()));
         return method;
@@ -107,7 +107,7 @@ public class MmegpDynamicSqlMapperWithEntityQueryConditionGenerator
         method.addBodyLine("}");
         method.addBodyLine(String.format(Locale.ROOT,
                 "return deleteByQuery(new %s().%s(in(%s)));",
-                getEntityQueryConditionType(introspectedTable, properties).getShortName(),
+                getEntityQueryType(introspectedTable, properties).getShortName(),
                 getOnlyOnePkColumn(introspectedTable).getJavaProperty(),
                 createOnlyOnePkCollectionParameter(introspectedTable).getName()));
         return method;
@@ -310,7 +310,7 @@ public class MmegpDynamicSqlMapperWithEntityQueryConditionGenerator
 
     private Parameter createDtoParameter(IntrospectedTable introspectedTable) {
         return new Parameter(
-                getEntityQueryConditionType(introspectedTable, this.properties),
+                getEntityQueryType(introspectedTable, this.properties),
                 "dto"
         );
     }

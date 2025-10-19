@@ -17,6 +17,7 @@ package me.ningpp.mmegp.mybatis.dsql;
 
 import me.ningpp.mmegp.query.PropertyConditionDTO;
 import org.mybatis.dynamic.sql.AliasableSqlTable;
+import org.mybatis.dynamic.sql.AndOrCriteriaGroup;
 import org.mybatis.dynamic.sql.BasicColumn;
 import org.mybatis.dynamic.sql.CriteriaGroup;
 import org.mybatis.dynamic.sql.SortSpecification;
@@ -26,7 +27,51 @@ import org.mybatis.dynamic.sql.select.SelectModel;
 import org.mybatis.dynamic.sql.select.aggregate.CountAll;
 import org.mybatis.dynamic.sql.select.aggregate.CountDistinct;
 
-public interface EntityQueryDTO {
+import java.util.ArrayList;
+import java.util.List;
+
+public interface EntityQueryDTO<T extends EntityQueryDTO<T>> {
+
+    List<T> getChildren();
+
+    void setChildren(List<T> children);
+
+    BooleanOperator getOperator();
+
+    void setOperator(BooleanOperator operator);
+
+    default AndOrCriteriaGroup buildConditions() {
+        CriteriaGroup criteria = buildCriteriaGroup();
+        if (criteria == null) {
+            return null;
+        }
+        List<T> children = getChildren();
+        List<AndOrCriteriaGroup> subCriterias = new ArrayList<>();
+        if (children != null) {
+            for (T child : children) {
+                subCriterias.add(
+                    new AndOrCriteriaGroup.Builder()
+                        .withInitialCriterion(child.buildCriteriaGroup())
+                        .withConnector(BooleanOperator.AND.getCode()).withSubCriteria(List.of())
+                    .build()
+                );
+            }
+        }
+        String connector = getOperator() == null ? BooleanOperator.AND.getCode() : getOperator().getCode();
+        return new AndOrCriteriaGroup.Builder()
+            .withInitialCriterion(criteria)
+            .withConnector(connector)
+            .withSubCriteria(subCriterias)
+        .build();
+    }
+
+    default  <R extends AliasableSqlTable<R>> QueryDTO<R> conditions(QueryDTO<R> queryDto) {
+        AndOrCriteriaGroup conditions = buildConditions();
+        if (conditions != null) {
+            queryDto.addSubCriteria(conditions);
+        }
+        return queryDto;
+    }
 
     CriteriaGroup buildCriteriaGroup();
 

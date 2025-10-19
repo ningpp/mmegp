@@ -5,23 +5,23 @@ import org.mybatis.generator.api.IntrospectedTable;
 
 import java.util.Properties;
 
-import static me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin.getEntityQueryConditionType;
+import static me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin.getEntityQueryType;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class EntityQueryConditionGeneratePluginTest extends BasePluginTest {
 
     @Test
-    void getEntityQueryConditionTypeTest() {
+    void getEntityQueryTypeTest() {
         IntrospectedTable table = buildTable("entity.SysUser");
-        assertEquals("query.SysUserQueryConditionDTO",
-                getEntityQueryConditionType(table, new Properties()).getFullyQualifiedName());
+        assertEquals("query.SysUserQueryDTO",
+                getEntityQueryType(table, new Properties()).getFullyQualifiedName());
     }
 
     @Test
-    void getEntityQueryConditionType2Test() {
+    void getEntityQueryType2Test() {
         IntrospectedTable table = buildTable("me.ningpp.mmegpexample.entity.SysUser");
-        assertEquals("me.ningpp.mmegpexample.query.SysUserQueryConditionDTO",
-                getEntityQueryConditionType(table, new Properties()).getFullyQualifiedName());
+        assertEquals("me.ningpp.mmegpexample.query.SysUserQueryDTO",
+                getEntityQueryType(table, new Properties()).getFullyQualifiedName());
     }
 
 }

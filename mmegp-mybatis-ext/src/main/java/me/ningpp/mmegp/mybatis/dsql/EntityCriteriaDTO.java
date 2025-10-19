@@ -66,7 +66,7 @@ public class EntityCriteriaDTO {
                 .build());
             }
 
-            query.criteriaGroup(new AndOrCriteriaGroup.Builder()
+            query.addSubCriteria(new AndOrCriteriaGroup.Builder()
                 .withInitialCriterion(initialCriterion)
                 .withConnector(getOperator().getCode())
                 .withSubCriteria(subCriterias)

@@ -1,6 +1,6 @@
 package me.ningpp.mmegp.mybatis.dsql;
 
-import me.ningpp.mmegp.query.SysCompanySimpleQueryConditionDTO;
+import me.ningpp.mmegp.query.SysCompanySimpleQueryDTO;
 import org.junit.jupiter.api.Test;
 import org.mybatis.dynamic.sql.select.aggregate.CountAll;
 
@@ -20,9 +20,9 @@ class EntityCriteriaTest extends BaseEntityTest {
         List<EntityCriteriaNodeDTO> children = new ArrayList<>();
         for (int i = 1; i < 4; i++) {
             var node = new EntityCriteriaNodeDTO();
-            node.setCondition(new SysCompanySimpleQueryConditionDTO().id(equalTo("id"+i)));
+            node.setCondition(new SysCompanySimpleQueryDTO().id(equalTo("id"+i)));
             node.setSubGroups(List.of(EntityCriteriaNodeDTO.of(
-                    new SysCompanySimpleQueryConditionDTO().name(equalTo("name"+i))
+                    new SysCompanySimpleQueryDTO().name(equalTo("name"+i))
             )));
             node.setOperator(BooleanOperator.AND);
             children.add(node);
@@ -54,8 +54,8 @@ class EntityCriteriaTest extends BaseEntityTest {
         assertEquals("select count(*) from sys_company", ssp.getSelectStatement());
         assertTrue(ssp.getParameters().isEmpty());
 
-        var idEqualToA = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryConditionDTO().id(equalTo("A")));
-        var idEqualToB = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryConditionDTO().id(equalTo("B")));
+        var idEqualToA = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryDTO().id(equalTo("A")));
+        var idEqualToB = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryDTO().id(equalTo("B")));
 
         dto = new EntityCriteriaDTO(List.of(idEqualToA), BooleanOperator.AND);
         ssp = toSSP(dto.toQuery(sysCompanySimple).columns(new CountAll()).toSelectModel());
@@ -81,8 +81,8 @@ class EntityCriteriaTest extends BaseEntityTest {
         assertEquals(BooleanOperator.OR, dto.getOperator());
         assertEquals(2, dto.getChildren().size());
 
-        var nameEqualToA = new SysCompanySimpleQueryConditionDTO().name(equalTo("A"));
-        var nameEqualToB = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryConditionDTO().name(equalTo("B")));
+        var nameEqualToA = new SysCompanySimpleQueryDTO().name(equalTo("A"));
+        var nameEqualToB = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryDTO().name(equalTo("B")));
         dto = new EntityCriteriaDTO(List.of(
             idEqualToA,
             new EntityCriteriaNodeDTO(nameEqualToA, List.of(nameEqualToB), BooleanOperator.OR)
@@ -94,7 +94,7 @@ class EntityCriteriaTest extends BaseEntityTest {
         assertEquals("A", ssp.getParameters().get("p2"));
         assertEquals("B", ssp.getParameters().get("p3"));
 
-        var unifiedCodeEqualToC = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryConditionDTO().unifiedCode(equalTo("C")));
+        var unifiedCodeEqualToC = EntityCriteriaNodeDTO.of(new SysCompanySimpleQueryDTO().unifiedCode(equalTo("C")));
         var nameEqualToBOrUnifiedCodeEqualToC = new EntityCriteriaNodeDTO(
                 nameEqualToB.getCondition(),
                 List.of(unifiedCodeEqualToC),

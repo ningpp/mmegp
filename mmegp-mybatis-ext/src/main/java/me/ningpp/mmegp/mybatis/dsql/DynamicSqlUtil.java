@@ -104,18 +104,18 @@ public final class DynamicSqlUtil {
     }
 
     public static <T> SqlCriterion toInCriterion(BindableColumn<T> column, Collection<T> tvalue) {
-        if (tvalue != null) {
-            return ColumnAndConditionCriterion.withColumn(column).withCondition(SqlBuilder.isIn(tvalue)).build();
-        } else {
+        if (tvalue == null || tvalue.isEmpty()) {
             return null;
+        } else {
+            return ColumnAndConditionCriterion.withColumn(column).withCondition(SqlBuilder.isIn(tvalue)).build();
         }
     }
 
     public static <T> SqlCriterion toNotInCriterion(BindableColumn<T> column, Collection<T> tvalue) {
-        if (tvalue != null) {
-            return ColumnAndConditionCriterion.withColumn(column).withCondition(SqlBuilder.isNotIn(tvalue)).build();
-        } else {
+        if (tvalue == null || tvalue.isEmpty()) {
             return null;
+        } else {
+            return ColumnAndConditionCriterion.withColumn(column).withCondition(SqlBuilder.isNotIn(tvalue)).build();
         }
     }
 

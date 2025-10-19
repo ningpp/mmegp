@@ -146,7 +146,7 @@ public class QueryDTO<R extends AliasableSqlTable<R>> {
         addSubCriteria("or", initialCriterion);
     }
 
-    public void criteriaGroup(AndOrCriteriaGroup group) {
+    public void addSubCriteria(AndOrCriteriaGroup group) {
         this.subCriteria.add(group);
     }
 

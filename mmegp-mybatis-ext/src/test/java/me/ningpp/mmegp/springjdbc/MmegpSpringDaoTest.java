@@ -9,8 +9,8 @@ import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaNodeDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.BooleanOperator;
-import me.ningpp.mmegp.query.SysAutoUserQueryConditionDTO;
-import me.ningpp.mmegp.query.SysCompanySimpleQueryConditionDTO;
+import me.ningpp.mmegp.query.SysAutoUserQueryDTO;
+import me.ningpp.mmegp.query.SysCompanySimpleQueryDTO;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 import org.mybatis.dynamic.sql.SortSpecification;
@@ -37,14 +37,14 @@ class MmegpSpringDaoTest extends TestApplicationStarter {
         SysCompanySimpleDao dao = new SysCompanySimpleDao(jdbcTemplate);
 
         SysCompanySimple company = insertOne(dao);
-        var queryCondition = new SysCompanySimpleQueryConditionDTO().id(equalTo(company.getId()));
+        var queryCondition = new SysCompanySimpleQueryDTO().id(equalTo(company.getId()));
         assertEquals(1, dao.countByQuery(queryCondition));
         assertEquals(1, dao.deleteById(company.getId()));
 
         int n = new SecureRandom().nextInt(1, 10);
         List<SysCompanySimple> companys = insertMulti(dao, n);
         List<String> ids = companys.stream().map(SysCompanySimple::getId).toList();
-        queryCondition = new SysCompanySimpleQueryConditionDTO().id(in(ids));
+        queryCondition = new SysCompanySimpleQueryDTO().id(in(ids));
         assertEquals(n, dao.countByQuery(queryCondition));
         assertEquals(n, dao.deleteByIds(ids));
     }
@@ -55,7 +55,7 @@ class MmegpSpringDaoTest extends TestApplicationStarter {
 
         SysAutoUser user1 = insertOne(dao);
         assertNotNull(user1.getId());
-        var queryCondition = new SysAutoUserQueryConditionDTO().id(equalTo(user1.getId()));
+        var queryCondition = new SysAutoUserQueryDTO().id(equalTo(user1.getId()));
         assertEquals(1, dao.countByQuery(queryCondition));
         assertEquals(1, dao.deleteById(user1.getId()));
 
@@ -63,7 +63,7 @@ class MmegpSpringDaoTest extends TestApplicationStarter {
         List<SysAutoUser> users = insertMulti(dao, n);
         assertTrue(users.stream().allMatch(u -> u.getId() != null));
         List<Integer> ids = users.stream().map(SysAutoUser::getId).toList();
-        queryCondition = new SysAutoUserQueryConditionDTO().id(in(ids));
+        queryCondition = new SysAutoUserQueryDTO().id(in(ids));
         assertEquals(n, dao.countByQuery(queryCondition));
         assertEquals(n, dao.deleteByIds(ids));
     }
@@ -120,7 +120,7 @@ class MmegpSpringDaoTest extends TestApplicationStarter {
         assertEquals(user1.getFirstName(), afterUpdated.getFirstName());
         assertEquals(updated.getLastName(), afterUpdated.getLastName());
 
-        EntityQueryDTO query = new SysAutoUserQueryConditionDTO().id(equalTo(user1.getId()))
+        EntityQueryDTO query = new SysAutoUserQueryDTO().id(equalTo(user1.getId()))
                 .firstName(equalTo(uuid()))
                 .lastName(equalTo(uuid()));
         assertEquals(0, dao.updateByQuery(updated, query));

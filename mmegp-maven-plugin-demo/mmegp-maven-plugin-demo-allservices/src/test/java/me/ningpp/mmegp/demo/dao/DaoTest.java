@@ -4,7 +4,7 @@ import me.ningpp.mmegp.demo.DemoApplicationStarterHsqldb;
 import me.ningpp.mmegp.demo.entity.SysAutoUser;
 import me.ningpp.mmegp.demo.entity.SysCompanySimple;
 import me.ningpp.mmegp.demo.entity.SysRoleMenu;
-import me.ningpp.mmegp.demo.query.SysCompanySimpleQueryConditionDTO;
+import me.ningpp.mmegp.demo.query.SysCompanySimpleQueryDTO;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -49,7 +49,7 @@ class DaoTest extends DemoApplicationStarterHsqldb {
 
         assertEquals(2, dao.deleteByIds(ids));
 
-        assertEquals(0, dao.deleteByQuery(new SysCompanySimpleQueryConditionDTO().id(in(ids))));
+        assertEquals(0, dao.deleteByQuery(new SysCompanySimpleQueryDTO().id(in(ids))));
     }
 
     @Test

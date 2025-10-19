@@ -20,7 +20,7 @@ import me.ningpp.mmegp.demo.entity3.SysCompany;
 import me.ningpp.mmegp.demo.mapper.SysCompanyDynamicSqlSupport;
 import me.ningpp.mmegp.demo.mapper.SysCompanyMapper;
 import me.ningpp.mmegp.demo.mapper.SysCompanyMapperExt;
-import me.ningpp.mmegp.demo.query.SysCompanyQueryConditionDTO;
+import me.ningpp.mmegp.demo.query.SysCompanyQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaNodeDTO;
 import me.ningpp.mmegp.mybatis.dsql.BooleanOperator;
@@ -118,7 +118,7 @@ class SysCompanyTest extends DemoApplicationStarterHsqldb {
         assertNull(sums.stream().filter(s -> today.minusDays(1).equals(s.getValue())).findFirst().get().getSum());
         assertEquals(new BigDecimal("3"), sums.stream().filter(s -> today.equals(s.getValue())).findFirst().get().getSum().setScale(0, RoundingMode.HALF_UP));
 
-        sysCompanyMapper.deleteByQuery(new SysCompanyQueryConditionDTO().id(in(ids)));
+        sysCompanyMapper.deleteByQuery(new SysCompanyQueryDTO().id(in(ids)));
     }
 
     @Test
@@ -132,7 +132,7 @@ class SysCompanyTest extends DemoApplicationStarterHsqldb {
         );
         sysCompanyMapper.insert(company);
 
-        SysCompanyQueryConditionDTO queryDto = new SysCompanyQueryConditionDTO()
+        SysCompanyQueryDTO queryDto = new SysCompanyQueryDTO()
                 .id(equalTo(company.id()))
                 .startDate(greaterEqual(LocalDate.now().minusDays(1)))
                 .unifiedCode(notEqualTo(uuid()))
@@ -158,10 +158,10 @@ class SysCompanyTest extends DemoApplicationStarterHsqldb {
         sysCompanyMapper.insert(company);
 
         EntityCriteriaNodeDTO first = EntityCriteriaNodeDTO.of(
-                new SysCompanyQueryConditionDTO().id(equalTo(UUID.randomUUID().toString()))
+                new SysCompanyQueryDTO().id(equalTo(UUID.randomUUID().toString()))
         );
         EntityCriteriaNodeDTO second = EntityCriteriaNodeDTO.of(
-                new SysCompanyQueryConditionDTO().id(equalTo(company.id()))
+                new SysCompanyQueryDTO().id(equalTo(company.id()))
         );
         EntityCriteriaDTO criteria = new EntityCriteriaDTO(List.of(first, second), BooleanOperator.OR);
 
