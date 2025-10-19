@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Properties;
 
-public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
+public class EntityQueryGeneratePlugin extends MmegpPluginAdapter {
 
     @Override
     public List<CompilationUnit> generateCompilationUnits(IntrospectedTable introspectedTable) {
@@ -99,6 +99,7 @@ public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
         Field field = new Field("children", new FullyQualifiedJavaType(
                 String.format(Locale.ROOT, "List<%s>",
                     getEntityQueryType(table, this.properties).getShortName())));
+        field.setVisibility(JavaVisibility.PUBLIC);
         tlc.addField(field);
 
         tlc.addMethod(GenerateUtil.getGetterMethod(field, true));

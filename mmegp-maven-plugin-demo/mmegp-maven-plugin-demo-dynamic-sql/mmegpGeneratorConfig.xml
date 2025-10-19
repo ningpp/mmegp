@@ -47,7 +47,7 @@
         <property name="forceGenerateInsertSelectiveMethod" value="true" />
         <plugin type="me.ningpp.mmegp.plugins.GenerateDynamicSqlSupportClassPlugin"/>
         <plugin type="me.ningpp.mmegp.plugins.MmegpGenerateMapperWithEntityQueryConditionPlugin" />
-        <plugin type="me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin" />
+        <plugin type="me.ningpp.mmegp.plugins.EntityQueryGeneratePlugin" />
         <commentGenerator type="me.ningpp.mmegp.comment.WithoutGeneratedAnnotationCommentGenerator"/>
         <javaModelGenerator targetPackage="me.ningpp.mmegp.demo.entity3" />
         <sqlMapGenerator targetPackage="me.ningpp.mmegp.demo.mapper" />

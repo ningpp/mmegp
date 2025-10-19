@@ -38,7 +38,7 @@
             <property name="targetProject" value="source-code" />
             <property name="paginationModelRendererProviderType" value="OffsetFetch" />
         </plugin>
-        <plugin type="me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin">
+        <plugin type="me.ningpp.mmegp.plugins.EntityQueryGeneratePlugin">
             <property name="targetProject" value="source-code" />
         </plugin>
         <commentGenerator type="me.ningpp.mmegp.comment.WithoutGeneratedAnnotationCommentGenerator">
@@ -87,7 +87,7 @@
     </context>
     <context id="ctx16" targetRuntime="me.ningpp.mmegp.codegen.GenerateNothingIntrospectedTableImpl">
         <plugin type="me.ningpp.mmegp.plugins.GenerateDynamicSqlSupportClassPlugin" />
-        <plugin type="me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin" />
+        <plugin type="me.ningpp.mmegp.plugins.EntityQueryGeneratePlugin" />
         <plugin type="me.ningpp.mmegp.plugins.MmegpGenerateMapperWithEntityQueryConditionPlugin" />
         <plugin type="me.ningpp.mmegp.plugins.SpringJdbcDaoGeneratorPlugin" />
         <plugin type="me.ningpp.mmegp.plugins.SpringJdbcRowMapperGeneratorPlugin" />

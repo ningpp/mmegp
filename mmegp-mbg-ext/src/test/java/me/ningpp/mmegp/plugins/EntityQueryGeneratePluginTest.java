@@ -5,10 +5,10 @@ import org.mybatis.generator.api.IntrospectedTable;
 
 import java.util.Properties;
 
-import static me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin.getEntityQueryType;
+import static me.ningpp.mmegp.plugins.EntityQueryGeneratePlugin.getEntityQueryType;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class EntityQueryConditionGeneratePluginTest extends BasePluginTest {
+class EntityQueryGeneratePluginTest extends BasePluginTest {
 
     @Test
     void getEntityQueryTypeTest() {

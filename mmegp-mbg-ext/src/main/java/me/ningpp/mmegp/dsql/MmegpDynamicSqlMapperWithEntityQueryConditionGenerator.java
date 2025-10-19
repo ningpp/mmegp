@@ -31,7 +31,7 @@ import java.util.Locale;
 import java.util.Properties;
 
 import static me.ningpp.mmegp.MyBatisGeneratorUtil.getOnlyOnePkColumn;
-import static me.ningpp.mmegp.plugins.EntityQueryConditionGeneratePlugin.getEntityQueryType;
+import static me.ningpp.mmegp.plugins.EntityQueryGeneratePlugin.getEntityQueryType;
 
 public class MmegpDynamicSqlMapperWithEntityQueryConditionGenerator
     extends MmegpDynamicSqlMapperGenerator {
