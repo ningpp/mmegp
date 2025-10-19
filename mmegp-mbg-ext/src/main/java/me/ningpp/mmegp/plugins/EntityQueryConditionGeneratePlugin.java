@@ -16,7 +16,7 @@
 package me.ningpp.mmegp.plugins;
 
 import me.ningpp.mmegp.mybatis.dsql.DynamicSqlUtil;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryConditionDTO;
+import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.util.StringUtil;
 import org.mybatis.dynamic.sql.CriteriaGroup;
 import org.mybatis.dynamic.sql.SqlCriterion;
@@ -44,7 +44,7 @@ public class EntityQueryConditionGeneratePlugin extends MmegpPluginAdapter {
         return List.of(generateEntityQuery(introspectedTable));
     }
 
-    private static final FullyQualifiedJavaType EQCDTO_FQJT = new FullyQualifiedJavaType(EntityQueryConditionDTO.class.getName());
+    private static final FullyQualifiedJavaType EQCDTO_FQJT = new FullyQualifiedJavaType(EntityQueryDTO.class.getName());
 
     public static FullyQualifiedJavaType getEntityQueryConditionType(IntrospectedTable introspectedTable,
             Properties properties) {

@@ -2,7 +2,7 @@ package me.ningpp.mmegp.springjdbc;
 
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaNodeDTO;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryConditionDTO;
+import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.BooleanOperator;
 import me.ningpp.mmegp.mybatis.dsql.pagination.LimitOffset;
 import me.ningpp.mmegp.mybatis.dsql.pagination.Page;
@@ -134,7 +134,7 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
         );
     }
 
-    public List<ID> selectIds(EntityQueryConditionDTO dto) {
+    public List<ID> selectIds(EntityQueryDTO dto) {
         return selectList(
                 dto.toSelect(
                         new BasicColumn[]{getIdColumn()},
@@ -158,7 +158,7 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
         );
     }
 
-    public List<T> selectByQuery(EntityQueryConditionDTO dto, SortSpecification... sortSpecs) {
+    public List<T> selectByQuery(EntityQueryDTO dto, SortSpecification... sortSpecs) {
         return selectByQuery(dto, null, null, sortSpecs);
     }
 
@@ -167,7 +167,7 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
     }
 
     public List<T> selectByQuery(
-            EntityQueryConditionDTO dto,
+            EntityQueryDTO dto,
             LimitOffset limitOffset,
             PaginationModelRenderer renderer,
             SortSpecification... sortSpecs) {
@@ -203,7 +203,7 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
     }
 
     public Page<T> selectPageByQuery(
-            EntityQueryConditionDTO dto,
+            EntityQueryDTO dto,
             LimitOffset limitOffset,
             PaginationModelRenderer renderer,
             SortSpecification... sortSpecs) {
@@ -217,11 +217,11 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
         return Page.of(items, totalCount);
     }
 
-    public long countByQuery(EntityQueryConditionDTO dto) {
+    public long countByQuery(EntityQueryDTO dto) {
         return count(dto.toSelectCount());
     }
 
-    public long countDistinctByQuery(BasicColumn column, EntityQueryConditionDTO dto) {
+    public long countDistinctByQuery(BasicColumn column, EntityQueryDTO dto) {
         return count(dto.toSelectCountDistinct(column));
     }
 
@@ -253,7 +253,7 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
         );
     }
 
-    public int deleteByQuery(EntityQueryConditionDTO dto) {
+    public int deleteByQuery(EntityQueryDTO dto) {
         return delete(dto.toDelete());
     }
 
@@ -346,11 +346,11 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
         return updateColumnsExceptPk(row, dsl, true);
     }
 
-    public int updateByQuery(T row, EntityQueryConditionDTO dto) {
+    public int updateByQuery(T row, EntityQueryDTO dto) {
         return update(dsl -> buidlUpdateDSL(updateAllColumnsExceptPk(row, dsl), dto));
     }
 
-    public int updateByQuerySelective(T row, EntityQueryConditionDTO dto) {
+    public int updateByQuerySelective(T row, EntityQueryDTO dto) {
         return update(dsl -> buidlUpdateDSL(updateSelectiveColumnsExceptPk(row, dsl), dto));
     }
 
@@ -394,7 +394,7 @@ public abstract class MmegpSpringDao<T, ID, R extends AliasableSqlTable<R>> {
         return mapper.applyAsInt(update(table, completer));
     }
 
-    private Buildable<UpdateModel> buidlUpdateDSL(UpdateDSL<UpdateModel> dsl, EntityQueryConditionDTO dto) {
+    private Buildable<UpdateModel> buidlUpdateDSL(UpdateDSL<UpdateModel> dsl, EntityQueryDTO dto) {
         return buidlUpdateDSL(dsl, new EntityCriteriaDTO(List.of(EntityCriteriaNodeDTO.of(dto)), BooleanOperator.AND));
     }
 

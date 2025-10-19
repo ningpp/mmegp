@@ -22,25 +22,25 @@ import java.util.List;
 
 public class EntityCriteriaNodeDTO {
 
-    private EntityQueryConditionDTO condition;
+    private EntityQueryDTO condition;
     private List<EntityCriteriaNodeDTO> subGroups;
     private BooleanOperator operator;
 
     public EntityCriteriaNodeDTO() {
     }
 
-    public EntityCriteriaNodeDTO(EntityQueryConditionDTO condition,
-            List<EntityCriteriaNodeDTO> subGroups, BooleanOperator operator) {
+    public EntityCriteriaNodeDTO(EntityQueryDTO condition,
+                                 List<EntityCriteriaNodeDTO> subGroups, BooleanOperator operator) {
         this.condition = condition;
         this.subGroups = subGroups;
         this.operator = operator;
     }
 
-    public EntityQueryConditionDTO getCondition() {
+    public EntityQueryDTO getCondition() {
         return condition;
     }
 
-    public void setCondition(EntityQueryConditionDTO condition) {
+    public void setCondition(EntityQueryDTO condition) {
         this.condition = condition;
     }
 
@@ -79,7 +79,7 @@ public class EntityCriteriaNodeDTO {
         }
     }
 
-    public static EntityCriteriaNodeDTO of(EntityQueryConditionDTO dto) {
+    public static EntityCriteriaNodeDTO of(EntityQueryDTO dto) {
         return new EntityCriteriaNodeDTO(dto, List.of(), null);
     }
 

@@ -2,7 +2,7 @@ package me.ningpp.mmegp.query;
 
 import me.ningpp.mmegp.dss.SysAutoUserDynamicSqlSupport;
 import me.ningpp.mmegp.mybatis.dsql.DynamicSqlUtil;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryConditionDTO;
+import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.QueryDTO;
 import org.mybatis.dynamic.sql.BasicColumn;
 import org.mybatis.dynamic.sql.CriteriaGroup;
@@ -14,7 +14,7 @@ import org.mybatis.dynamic.sql.select.SelectModel;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SysAutoUserQueryConditionDTO implements EntityQueryConditionDTO {
+public class SysAutoUserQueryConditionDTO implements EntityQueryDTO {
     private PropertyConditionDTO<Integer> id;
 
     private PropertyConditionDTO<String> firstName;

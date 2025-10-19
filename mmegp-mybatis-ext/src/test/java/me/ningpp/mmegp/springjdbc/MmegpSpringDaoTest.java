@@ -7,7 +7,7 @@ import me.ningpp.mmegp.entity.SysAutoUser;
 import me.ningpp.mmegp.entity.SysCompanySimple;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaDTO;
 import me.ningpp.mmegp.mybatis.dsql.EntityCriteriaNodeDTO;
-import me.ningpp.mmegp.mybatis.dsql.EntityQueryConditionDTO;
+import me.ningpp.mmegp.mybatis.dsql.EntityQueryDTO;
 import me.ningpp.mmegp.mybatis.dsql.BooleanOperator;
 import me.ningpp.mmegp.query.SysAutoUserQueryConditionDTO;
 import me.ningpp.mmegp.query.SysCompanySimpleQueryConditionDTO;
@@ -120,7 +120,7 @@ class MmegpSpringDaoTest extends TestApplicationStarter {
         assertEquals(user1.getFirstName(), afterUpdated.getFirstName());
         assertEquals(updated.getLastName(), afterUpdated.getLastName());
 
-        EntityQueryConditionDTO query = new SysAutoUserQueryConditionDTO().id(equalTo(user1.getId()))
+        EntityQueryDTO query = new SysAutoUserQueryConditionDTO().id(equalTo(user1.getId()))
                 .firstName(equalTo(uuid()))
                 .lastName(equalTo(uuid()));
         assertEquals(0, dao.updateByQuery(updated, query));

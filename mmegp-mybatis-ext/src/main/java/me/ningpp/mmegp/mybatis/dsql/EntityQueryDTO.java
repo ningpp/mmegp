@@ -26,7 +26,7 @@ import org.mybatis.dynamic.sql.select.SelectModel;
 import org.mybatis.dynamic.sql.select.aggregate.CountAll;
 import org.mybatis.dynamic.sql.select.aggregate.CountDistinct;
 
-public interface EntityQueryConditionDTO {
+public interface EntityQueryDTO {
 
     CriteriaGroup buildCriteriaGroup();
 
