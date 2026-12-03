@@ -213,7 +213,7 @@
                 <version>${mybatis-generator-core.version}</version>
             </dependency>
             <dependency>
-                <groupId>com.baomidou/</groupId>
+                <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-bom</artifactId>
                 <version>${mybatis-plus.version}</version>
                 <type>pom</type>
